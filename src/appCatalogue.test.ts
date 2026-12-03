@@ -75,25 +75,6 @@ describe("the subforms", () => {
     });
 });
 
-describe("the layout files", () => {
-    it("names a json file with a path for each one", () => {
-        for (const entry of appCatalogue) {
-            for (const file of entry.layoutFiles ?? []) {
-                assert.ok(file.name.length > 0, `${entry.app} has a layout file with no name`);
-                assert.ok(file.path.endsWith(".json"), `${entry.app} has a layout path that is not a json file: ${file.path}`);
-            }
-        }
-    });
-
-    it("names each layout after the file it points at", () => {
-        for (const entry of appCatalogue) {
-            for (const file of entry.layoutFiles ?? []) {
-                assert.equal(file.path.split("/").pop(), `${file.name}.json`, `${entry.app}: ${file.name} does not match ${file.path}`);
-            }
-        }
-    });
-});
-
 describe("looking an app up", () => {
     it("finds an app by its organisation and name", () => {
         assert.equal(findApp("dibk", "an-v2")?.dataType, "AN");

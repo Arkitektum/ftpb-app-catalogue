@@ -77,21 +77,13 @@ export const appCatalogue: CatalogueApp[] = [
         org: "dibk",
         app: "hoeringettersyn-v2",
         dataType: "HoeringOgOffentligEttersyn",
-        subForms: [],
-        layoutFiles: [
-            { name: "DisplayLayout", path: "App/ui/form/layouts/DisplayLayout.json" },
-            { name: "eiendommerSomInngaarIPlanomraadet", path: "App/ui/eiendommerIPlanomraadet/layouts/eiendommerSomInngaarIPlanomraadet.json" }
-        ]
+        subForms: []
     },
     {
         org: "dibk",
         app: "hoeringettersynuttalelse-v2",
         dataType: "HoeringOgOffentligEttersynUttalelse",
-        subForms: [],
-        layoutFiles: [
-            { name: "Uttalelse", path: "App/ui/form/layouts/Uttalelse.json" },
-            { name: "UttalelsePdf", path: "App/ui/form/layouts/UttalelsePdf.json" }
-        ]
+        subForms: []
     },
     {
         org: "dibk",
@@ -109,8 +101,7 @@ export const appCatalogue: CatalogueApp[] = [
         org: "dibk",
         app: "innsending-planforslag",
         dataType: "OversendelseReguleringsplanforslag",
-        subForms: [],
-        layoutFiles: [{ name: "DisplayLayout", path: "App/ui/hovedskjema/layouts/DisplayLayout.json" }]
+        subForms: []
     },
     {
         org: "dibk",
@@ -134,8 +125,7 @@ export const appCatalogue: CatalogueApp[] = [
         org: "dibk",
         app: "nabovarsel-svar-v5",
         dataType: "NVS",
-        subForms: [],
-        layoutFiles: [{ name: "SvarSkjemaPdf", path: "App/ui/svarskjema/layouts/SvarSkjemaPdf.json" }]
+        subForms: []
     },
     {
         org: "dibk",
@@ -202,17 +192,12 @@ export const appCatalogue: CatalogueApp[] = [
         org: "dibk",
         app: "varselplanoppstartuttalelse-v3",
         dataType: "Planuttalelse",
-        subForms: [],
-        layoutFiles: [{ name: "UttalelseSkjemaPdf", path: "App/ui/Planuttalelse/layouts/UttalelseSkjemaPdf.json" }]
+        subForms: []
     },
     {
         org: "dibk",
         app: "varselplanoppstartuttalelse-v4",
         dataType: "Planuttalelse",
-        subForms: [],
-        layoutFiles: [
-            { name: "Uttalelse", path: "App/ui/form/layouts/Uttalelse.json" },
-            { name: "UttalelsePdf", path: "App/ui/form/layouts/UttalelsePdf.json" }
-        ]
+        subForms: []
     }
 ];

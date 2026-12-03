@@ -43,8 +43,8 @@ Every dependency is installed from the registry, so a change that spans reposito
 
 ### How the applications use it
 
-- **`altinn-studio-custom-components-api`** maps it onto the `appOwner`/`appName` field names that repository uses, and reads `layoutFiles` for the apps that name them.
-- **`altinn-studio-api-tools`** narrows it to the fields its `GET /catalogue` endpoint serves, which is everything except `layoutFiles`.
+- **`altinn-studio-custom-components-api`** maps it onto the `appOwner`/`appName` field names that repository uses. It finds each app's layout pages in the app itself, through its layout sets.
+- **`altinn-studio-api-tools`** narrows it to the fields its `GET /catalogue` endpoint serves, so a field added here does not change that response by itself.
 
 To add an app, add it here, publish, and bump the dependency in both.
 
@@ -85,13 +85,13 @@ const apps = appCatalogue.map((entry) => ({
 
 ## API
 
-| Export                                           | Kind     | Purpose                                                                           |
-| ------------------------------------------------ | -------- | --------------------------------------------------------------------------------- |
-| `appCatalogue`                                   | constant | Every app, ordered by organisation and name.                                      |
-| `findApp(org, app, catalogue?)`                  | function | One app, or undefined when the catalogue does not name it. Both parts must match. |
-| `subformApps(catalogue?)`                        | function | Each declared subform app once, in the order first declared.                      |
-| `appsDeclaringSubform(dataType, catalogue?)`     | function | Every app declaring a subform with that data type, which may be none.             |
-| `CatalogueApp`, `CatalogueSubform`, `LayoutFile` | types    | The shapes described under Data, for TypeScript callers.                          |
+| Export                                       | Kind     | Purpose                                                                           |
+| -------------------------------------------- | -------- | --------------------------------------------------------------------------------- |
+| `appCatalogue`                               | constant | Every app, ordered by organisation and name.                                      |
+| `findApp(org, app, catalogue?)`              | function | One app, or undefined when the catalogue does not name it. Both parts must match. |
+| `subformApps(catalogue?)`                    | function | Each declared subform app once, in the order first declared.                      |
+| `appsDeclaringSubform(dataType, catalogue?)` | function | Every app declaring a subform with that data type, which may be none.             |
+| `CatalogueApp`, `CatalogueSubform`           | types    | The shapes described under Data, for TypeScript callers.                          |
 
 Each function takes an optional catalogue as its last argument, defaulting to the whole list, so tests can pass a small catalogue of their own.
 
@@ -102,7 +102,6 @@ Each `CatalogueApp` has:
 - `org` and `app`: the app's organisation and name, as Altinn Studio spells them.
 - `dataType`: the data type the app's main form data lives under.
 - `subForms`: the subform apps the app carries, each as `{ org, app, dataType }`. Empty when it has none. A subform app is listed only under the apps that carry it, never as an app in its own right.
-- `layoutFiles` (optional): the layout files worth reading for the app, each as `{ name, path }`, where `name` is the file name without `.json` and `path` is where the file sits in the app's repository. Absent for most apps.
 
 ## Development
 
