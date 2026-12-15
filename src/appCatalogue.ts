@@ -53,12 +53,6 @@ export const appCatalogue: CatalogueApp[] = [
     },
     {
         org: "dibk",
-        app: "fa-v3",
-        dataType: "FA",
-        subForms: [{ org: "dibk", app: "gjennomfoeringsplan-v7", dataType: "GjennomfoeringsplanDataV7" }]
-    },
-    {
-        org: "dibk",
         app: "fa-v5",
         dataType: "FA",
         subForms: [{ org: "dibk", app: "gjennomfoeringsplan-v7", dataType: "GjennomfoeringsplanDataV7" }]
@@ -87,12 +81,6 @@ export const appCatalogue: CatalogueApp[] = [
     },
     {
         org: "dibk",
-        app: "ig-v3",
-        dataType: "IG",
-        subForms: [{ org: "dibk", app: "gjennomfoeringsplan-v7", dataType: "GjennomfoeringsplanDataV7" }]
-    },
-    {
-        org: "dibk",
         app: "ig-v5",
         dataType: "IG",
         subForms: [{ org: "dibk", app: "gjennomfoeringsplan-v7", dataType: "GjennomfoeringsplanDataV7" }]
@@ -108,12 +96,6 @@ export const appCatalogue: CatalogueApp[] = [
         app: "ko-v2",
         dataType: "KO",
         subForms: []
-    },
-    {
-        org: "dibk",
-        app: "mb-v3",
-        dataType: "MB",
-        subForms: [{ org: "dibk", app: "gjennomfoeringsplan-v7", dataType: "GjennomfoeringsplanDataV7" }]
     },
     {
         org: "dibk",
